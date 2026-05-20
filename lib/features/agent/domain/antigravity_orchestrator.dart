@@ -238,11 +238,11 @@ class AntigravityOrchestrator extends StateNotifier<AntigravityState> {
 
     await Future.delayed(const Duration(milliseconds: 1000));
 
-    // Rank workers based on multiple parameters
-    // In our preset:
-    // Sara Khan has the fastest ETA (3 min).
-    // Ahmed Hassan has highest rating (4.9) and lower price (1400 PKR).
-    // Zubair Malik is experienced but further (12 min).
+    // Sort workers by ETA as a primary ranking factor for the simulation
+    final sortedWorkers = List<Worker>.from(workers)
+      ..sort((a, b) => a.etaMinutes.compareTo(b.etaMinutes));
+
+    state = state.copyWith(discoveredWorkers: sortedWorkers);
 
     addLog(
       'Matching & Ranking Agent',
